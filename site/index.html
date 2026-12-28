@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <meta name="description" content="A gentle reminder to make room for little moments.">
+    <title>Little Things Club</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #25342d;
+        --muted: #64736a;
+        --paper: #f5f2e9;
+        --green: #355b45;
+        --lime: #d7ed9b;
+        --line: #d9ded3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 88px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--lime);
+        color: var(--green);
+        font-size: 17px;
+      }
+
+      nav a {
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: var(--ink);
+      }
+
+      main {
+        padding: 52px 0 70px;
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 510px;
+        overflow: hidden;
+        align-items: center;
+        padding: clamp(32px, 8vw, 92px);
+        border-radius: 28px;
+        background: #e7eadc;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 610px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 24px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #92ae67;
+        content: "";
+      }
+
+      h1 {
+        max-width: 590px;
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(52px, 8vw, 94px);
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        line-height: 0.99;
+      }
+
+      h1 em {
+        color: var(--green);
+        font-weight: 400;
+      }
+
+      .intro {
+        max-width: 390px;
+        margin: 24px 0 30px;
+        color: #536258;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        gap: 12px;
+        padding: 0 19px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--green);
+        color: white;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #294a37;
+      }
+
+      .button:focus-visible,
+      nav a:focus-visible,
+      .brand:focus-visible {
+        outline: 3px solid #728b4d;
+        outline-offset: 4px;
+      }
+
+      .button span {
+        font-size: 17px;
+      }
+
+      .sun {
+        position: absolute;
+        top: 54px;
+        right: 12%;
+        width: clamp(100px, 17vw, 188px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #f1c97a;
+        box-shadow: 0 0 0 23px rgb(241 201 122 / 15%), 0 0 0 48px rgb(241 201 122 / 10%);
+      }
+
+      .hill {
+        position: absolute;
+        right: -9%;
+        bottom: -132px;
+        width: 68%;
+        height: 300px;
+        border-radius: 50% 50% 0 0;
+        background: #b7c8a0;
+        transform: rotate(-8deg);
+      }
+
+      .hill::after {
+        position: absolute;
+        right: 45%;
+        bottom: 14px;
+        width: 100%;
+        height: 220px;
+        border-radius: 50% 50% 0 0;
+        background: #cbd6b8;
+        content: "";
+      }
+
+      .note {
+        display: flex;
+        min-height: 112px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 26px 4px 0;
+      }
+
+      .note-label {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .note-text {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(19px, 3vw, 24px);
+      }
+
+      .note-count {
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 0 32px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      @media (max-width: 600px) {
+        .page {
+          width: min(100% - 32px, 480px);
+        }
+
+        header {
+          min-height: 72px;
+        }
+
+        main {
+          padding: 24px 0 48px;
+        }
+
+        .hero {
+          min-height: 550px;
+          align-items: start;
+          padding: 52px 28px 210px;
+          border-radius: 22px;
+        }
+
+        .sun {
+          top: auto;
+          right: 20%;
+          bottom: 80px;
+          width: 100px;
+        }
+
+        .hill {
+          right: -28%;
+          bottom: -170px;
+          width: 110%;
+        }
+
+        .note {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 12px;
+          padding: 27px 2px 32px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="#" aria-label="Little Things Club home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          little things club
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#today">A small pause</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="headline">
+          <div class="hero-copy">
+            <p class="eyebrow">A little space for you</p>
+            <h1 id="headline">Make room for <em>little moments.</em></h1>
+            <p class="intro">A softer kind of reminder: the good stuff is often already here. Take a breath, look around, and find one small thing to keep.</p>
+            <a class="button" href="#today">Take a tiny pause <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="sun" aria-hidden="true"></div>
+          <div class="hill" aria-hidden="true"></div>
+        </section>
+
+        <section class="note" id="today" aria-live="polite">
+          <div>
+            <p class="note-label">A tiny invitation</p>
+            <p class="note-text" id="prompt">Notice the nicest sound you can hear right now.</p>
+          </div>
+          <button class="button" id="new-prompt" type="button">Another one <span aria-hidden="true">↻</span></button>
+        </section>
+      </main>
+
+      <footer>
+        <span>Made for the in-between moments.</span>
+        <span>Take it easy today.</span>
+      </footer>
+    </div>
+
+    <script>
+      const prompts = [
+        "Notice the nicest sound you can hear right now.",
+        "Take one slow breath and unclench your shoulders.",
+        "Think of a small thing that went right today.",
+        "Look for one patch of sunlight nearby.",
+        "Send someone a kind thought (or a message)."
+      ];
+      const prompt = document.querySelector("#prompt");
+      let currentPrompt = 0;
+
+      document.querySelector("#new-prompt").addEventListener("click", () => {
+        currentPrompt = (currentPrompt + 1) % prompts.length;
+        prompt.textContent = prompts[currentPrompt];
+      });
+    </script>
+  </body>
+</html>
